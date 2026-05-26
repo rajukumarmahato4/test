@@ -1,0 +1,460 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--p50:#F5F3FF;--p100:#EDE9FE;--p200:#DDD6FE;--p300:#C4B5FD;
+--p400:#A78BFA;--p500:#7C3AED;--p600:#6D28D9;--p700:#5B21B6;
+--p800:#4C1D95;--p900:#2E1065;
+--n50:#FAFAFA;--n100:#F4F4F5;--n200:#E4E4E7;--n300:#D1D5DB;
+--n600:#6B7280;--n700:#374151;--n900:#111827;
+--success:#059669;--warn:#D97706;--danger:#DC2626;
+--radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+}
+body{font-family:system-ui,sans-serif;font-size:13px;color:#111827;line-height:1.5;padding:0}
+.page{padding:20px;max-width:680px}
+.section-title{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin:24px 0 10px;border-bottom:1px solid #E4E4E7;padding-bottom:6px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;align-items:flex-start}
+
+/* ── COLOR SWATCHES ── */
+.swatch{display:flex;flex-direction:column;align-items:center;gap:3px}
+.swatch-box{width:44px;height:44px;border-radius:8px;border:.5px solid rgba(0,0,0,.1)}
+.swatch-label{font-size:10px;color:#6B7280;text-align:center}
+
+/* ── TYPOGRAPHY SCALE ── */
+.type-row{margin-bottom:8px;border-bottom:.5px solid #F4F4F5;padding-bottom:8px}
+.type-meta{font-size:10px;color:#9CA3AF;margin-top:2px}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:0 16px;height:36px;border-radius:var(--radius-md);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:opacity .15s}
+.btn-primary{background:var(--p500);color:#fff}
+.btn-primary:hover{background:var(--p600)}
+.btn-secondary{background:var(--p50);color:var(--p700);border:1px solid var(--p200)}
+.btn-ghost{background:transparent;color:var(--p600);border:1px solid var(--p300)}
+.btn-danger{background:#FEF2F2;color:var(--danger);border:1px solid #FECACA}
+.btn-sm{height:28px;padding:0 12px;font-size:12px;border-radius:var(--radius-sm)}
+.btn-lg{height:44px;padding:0 24px;font-size:15px;border-radius:var(--radius-lg)}
+.btn-icon{width:36px;height:36px;padding:0;justify-content:center;border-radius:50%}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.badge-purple{background:var(--p100);color:var(--p700)}
+.badge-green{background:#D1FAE5;color:#065F46}
+.badge-amber{background:#FEF3C7;color:#92400E}
+.badge-red{background:#FEE2E2;color:#991B1B}
+.badge-gray{background:#F3F4F6;color:#374151}
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+
+/* ── CARDS ── */
+.card{background:#fff;border-radius:var(--radius-lg);border:.5px solid #E4E4E7;padding:16px;flex:1;min-width:0}
+.card-room{background:#fff;border-radius:var(--radius-lg);border:.5px solid #E4E4E7;overflow:hidden;width:200px}
+.room-img{width:100%;height:90px;background:var(--p100);display:flex;align-items:center;justify-content:center;color:var(--p400);font-size:24px;position:relative}
+.room-badge{position:absolute;top:8px;left:8px}
+.room-body{padding:10px}
+.room-price{font-size:15px;font-weight:600;color:var(--p700)}
+.room-price span{font-size:11px;font-weight:400;color:#6B7280}
+.room-loc{font-size:11px;color:#6B7280;margin-top:2px;display:flex;align-items:center;gap:3px}
+.room-tags{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.tag{font-size:10px;background:var(--p50);color:var(--p700);border-radius:4px;padding:2px 6px}
+
+/* ── INPUTS ── */
+.input-group{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px}
+.input-label{font-size:11px;font-weight:500;color:#374151}
+.input-field{height:36px;border-radius:var(--radius-md);border:1px solid #D1D5DB;padding:0 12px;font-size:13px;color:#111827;outline:none;width:100%}
+.input-field:focus{border-color:var(--p500);box-shadow:0 0 0 3px var(--p100)}
+.input-field.error{border-color:var(--danger)}
+.input-hint{font-size:10px;color:#9CA3AF}
+.input-error{font-size:10px;color:var(--danger)}
+.input-icon-wrap{position:relative;flex:1}
+.input-icon-wrap .input-field{padding-left:32px}
+.input-icon-wrap .icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#9CA3AF;font-size:15px}
+.select-field{height:36px;border-radius:var(--radius-md);border:1px solid #D1D5DB;padding:0 12px;font-size:13px;color:#111827;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%236B7280' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 10px center;width:100%;outline:none}
+.toggle-wrap{display:flex;align-items:center;gap:8px;cursor:pointer}
+.toggle-track{width:36px;height:20px;border-radius:10px;background:#D1D5DB;position:relative;transition:background .2s;flex-shrink:0}
+.toggle-thumb{width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle-track.on{background:var(--p500)}
+.toggle-track.on .toggle-thumb{transform:translateX(16px)}
+
+/* ── SEARCH BAR ── */
+.search-bar{display:flex;align-items:center;background:#fff;border-radius:var(--radius-xl);border:1.5px solid var(--p200);padding:8px 8px 8px 16px;gap:8px;width:100%}
+.search-divider{width:1px;height:20px;background:#E4E4E7;flex-shrink:0}
+.search-btn{background:var(--p500);color:#fff;border:none;border-radius:var(--radius-lg);height:36px;padding:0 16px;font-weight:500;font-size:13px;cursor:pointer;white-space:nowrap}
+
+/* ── NAV ── */
+.navbar{background:#fff;border-bottom:.5px solid #E4E4E7;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;border-radius:var(--radius-lg) var(--radius-lg) 0 0}
+.logo{font-size:15px;font-weight:700;color:var(--p700);display:flex;align-items:center;gap:6px}
+.logo-dot{width:8px;height:8px;border-radius:50%;background:var(--p500)}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-link{font-size:13px;color:#6B7280;text-decoration:none;cursor:pointer}
+.nav-link.active{color:var(--p700);font-weight:500}
+
+/* ── FILTER CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:20px;border:1px solid #E4E4E7;font-size:12px;color:#374151;cursor:pointer;background:#fff}
+.chip.active{background:var(--p500);color:#fff;border-color:var(--p500)}
+
+/* ── VERIFIED BADGE ── */
+.verified{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;color:var(--p700);background:var(--p50);border:1px solid var(--p200);padding:2px 8px;border-radius:20px}
+.verified-icon{width:12px;height:12px;border-radius:50%;background:var(--p500);display:flex;align-items:center;justify-content:center;color:#fff;font-size:8px}
+
+/* ── AVATAR ── */
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--p100);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--p700);flex-shrink:0}
+.avatar-sm{width:28px;height:28px;font-size:11px}
+.avatar-lg{width:48px;height:48px;font-size:16px}
+
+/* ── STAT CARD ── */
+.stat-card{background:var(--n50);border-radius:var(--radius-md);padding:12px 14px;flex:1;min-width:100px}
+.stat-label{font-size:10px;color:#9CA3AF;font-weight:500;text-transform:uppercase;letter-spacing:.04em}
+.stat-value{font-size:22px;font-weight:600;color:var(--p700);margin-top:2px}
+.stat-change{font-size:11px;color:var(--success);margin-top:2px}
+
+/* ── TOAST ── */
+.toast{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--radius-md);font-size:13px;width:100%}
+.toast-success{background:#ECFDF5;border-left:3px solid var(--success);color:#065F46}
+.toast-warn{background:#FFFBEB;border-left:3px solid var(--warn);color:#92400E}
+.toast-error{background:#FEF2F2;border-left:3px solid var(--danger);color:#991B1B}
+.toast-info{background:var(--p50);border-left:3px solid var(--p500);color:var(--p800)}
+
+/* ── PROGRESS ── */
+.progress-wrap{width:100%}
+.progress-label{display:flex;justify-content:space-between;font-size:11px;color:#6B7280;margin-bottom:4px}
+.progress-bar{height:6px;border-radius:3px;background:#E4E4E7;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:var(--p500)}
+
+/* ── RATING ── */
+.stars{display:flex;gap:2px;color:var(--warn)}
+.star{font-size:14px}
+
+/* ── MODAL (faux) ── */
+.modal-bg{background:rgba(0,0,0,.4);border-radius:var(--radius-lg);padding:24px;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:var(--radius-xl);padding:20px;width:260px}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.modal-title{font-size:15px;font-weight:600;color:#111827}
+.modal-close{width:24px;height:24px;border-radius:50%;background:#F4F4F5;display:flex;align-items:center;justify-content:center;font-size:14px;color:#6B7280;cursor:pointer}
+
+/* ── SPACING ── */
+.sp{margin-bottom:4px}
+</style>
+
+<div class="page">
+
+<div style="background:var(--p800);border-radius:var(--radius-xl);padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between">
+  <div>
+    <div style="font-size:20px;font-weight:700;color:#fff;letter-spacing:-.3px">RoomRent Nepal</div>
+    <div style="font-size:12px;color:var(--p300);margin-top:3px">Design System v1.0 — Purple Edition</div>
+  </div>
+  <div style="display:flex;gap:6px">
+    <div style="width:10px;height:10px;border-radius:50%;background:var(--p400)"></div>
+    <div style="width:10px;height:10px;border-radius:50%;background:var(--p300)"></div>
+    <div style="width:10px;height:10px;border-radius:50%;background:var(--p200)"></div>
+  </div>
+</div>
+
+<div class="section-title">Color Tokens — Purple Scale</div>
+<div class="row">
+  <div class="swatch"><div class="swatch-box" style="background:#F5F3FF"></div><div class="swatch-label">50</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#EDE9FE"></div><div class="swatch-label">100</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#DDD6FE"></div><div class="swatch-label">200</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#C4B5FD"></div><div class="swatch-label">300</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#A78BFA"></div><div class="swatch-label">400</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#7C3AED"></div><div class="swatch-label">500 ●</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#6D28D9"></div><div class="swatch-label">600</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#5B21B6"></div><div class="swatch-label">700</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#4C1D95"></div><div class="swatch-label">800</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#2E1065"></div><div class="swatch-label">900</div></div>
+</div>
+<div class="row" style="margin-top:8px">
+  <div class="swatch"><div class="swatch-box" style="background:#059669"></div><div class="swatch-label">Success</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#D97706"></div><div class="swatch-label">Warning</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#DC2626"></div><div class="swatch-label">Danger</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#111827"></div><div class="swatch-label">Gray 900</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#6B7280"></div><div class="swatch-label">Gray 500</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#E4E4E7"></div><div class="swatch-label">Gray 200</div></div>
+  <div class="swatch"><div class="swatch-box" style="background:#FAFAFA;border:.5px solid #E4E4E7"></div><div class="swatch-label">Surface</div></div>
+</div>
+
+<div class="section-title">Typography Scale</div>
+<div class="type-row"><div style="font-size:28px;font-weight:700;color:#111827;line-height:1.2">Display — 28px / 700</div><div class="type-meta">Page titles, hero headings</div></div>
+<div class="type-row"><div style="font-size:20px;font-weight:600;color:#111827">Heading 1 — 20px / 600</div><div class="type-meta">Section titles</div></div>
+<div class="type-row"><div style="font-size:16px;font-weight:600;color:#111827">Heading 2 — 16px / 600</div><div class="type-meta">Card titles, modal headings</div></div>
+<div class="type-row"><div style="font-size:14px;font-weight:500;color:#111827">Label — 14px / 500</div><div class="type-meta">Form labels, nav items</div></div>
+<div class="type-row"><div style="font-size:13px;font-weight:400;color:#374151">Body — 13px / 400, line-height 1.6</div><div class="type-meta">Descriptions, paragraph text</div></div>
+<div class="type-row"><div style="font-size:11px;color:#6B7280">Caption — 11px / 400</div><div class="type-meta">Timestamps, helper text, metadata</div></div>
+<div class="type-row"><div style="font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#9CA3AF">Overline — 11px / 600 caps</div><div class="type-meta">Section labels, category labels</div></div>
+
+<div class="section-title">Spacing & Radius Tokens</div>
+<div class="row" style="align-items:flex-end;gap:12px">
+  <div style="text-align:center"><div style="width:4px;height:4px;background:var(--p500);border-radius:1px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">4px</div></div>
+  <div style="text-align:center"><div style="width:8px;height:8px;background:var(--p500);border-radius:2px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">8px</div></div>
+  <div style="text-align:center"><div style="width:12px;height:12px;background:var(--p500);border-radius:2px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">12px</div></div>
+  <div style="text-align:center"><div style="width:16px;height:16px;background:var(--p500);border-radius:3px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">16px</div></div>
+  <div style="text-align:center"><div style="width:24px;height:24px;background:var(--p500);border-radius:4px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">24px</div></div>
+  <div style="text-align:center"><div style="width:32px;height:32px;background:var(--p500);border-radius:6px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">32px</div></div>
+  <div style="text-align:center"><div style="width:40px;height:40px;background:var(--p500);border-radius:8px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">40px</div></div>
+  <div style="text-align:center"><div style="width:48px;height:48px;background:var(--p500);border-radius:10px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">48px</div></div>
+</div>
+<div class="row" style="margin-top:12px;gap:12px;align-items:flex-end">
+  <div style="text-align:center"><div style="width:44px;height:44px;background:var(--p100);border:1px solid var(--p300);border-radius:6px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">sm 6px</div></div>
+  <div style="text-align:center"><div style="width:44px;height:44px;background:var(--p100);border:1px solid var(--p300);border-radius:10px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">md 10px</div></div>
+  <div style="text-align:center"><div style="width:44px;height:44px;background:var(--p100);border:1px solid var(--p300);border-radius:16px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">lg 16px</div></div>
+  <div style="text-align:center"><div style="width:44px;height:44px;background:var(--p100);border:1px solid var(--p300);border-radius:24px;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">xl 24px</div></div>
+  <div style="text-align:center"><div style="width:44px;height:44px;background:var(--p100);border:1px solid var(--p300);border-radius:50%;margin:0 auto"></div><div class="swatch-label" style="margin-top:4px">full</div></div>
+</div>
+
+<div class="section-title">Buttons</div>
+<div class="row" style="gap:8px;flex-wrap:wrap">
+  <button class="btn btn-primary">Search rooms</button>
+  <button class="btn btn-secondary">Save listing</button>
+  <button class="btn btn-ghost">View map</button>
+  <button class="btn btn-danger">Report listing</button>
+</div>
+<div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
+  <button class="btn btn-primary btn-sm">Small</button>
+  <button class="btn btn-primary">Default</button>
+  <button class="btn btn-primary btn-lg">Large</button>
+  <button class="btn btn-primary" style="opacity:.4;cursor:not-allowed">Disabled</button>
+  <button class="btn btn-primary" style="width:100%;justify-content:center;border-radius:var(--radius-lg)">Full width CTA</button>
+</div>
+
+<div class="section-title">Navigation</div>
+<div class="navbar">
+  <div class="logo"><div class="logo-dot"></div>RoomRent Nepal</div>
+  <div class="nav-links">
+    <div class="nav-link active">Browse</div>
+    <div class="nav-link">Map view</div>
+    <div class="nav-link">Post a room</div>
+    <div class="nav-link">How it works</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px">
+    <button class="btn btn-ghost btn-sm">Sign in</button>
+    <button class="btn btn-primary btn-sm">Register</button>
+  </div>
+</div>
+
+<div class="section-title">Search Bar</div>
+<div class="search-bar">
+  <i class="ti ti-map-pin" style="color:var(--p500);font-size:18px" aria-hidden="true"></i>
+  <div style="flex:1">
+    <div style="font-size:10px;color:#9CA3AF;font-weight:500">Location</div>
+    <div style="font-size:13px;color:#111827">Lalitpur, Kathmandu Valley</div>
+  </div>
+  <div class="search-divider"></div>
+  <div style="padding:0 12px">
+    <div style="font-size:10px;color:#9CA3AF;font-weight:500">Budget</div>
+    <div style="font-size:13px;color:#111827">NPR 5,000–15,000</div>
+  </div>
+  <div class="search-divider"></div>
+  <div style="padding:0 12px">
+    <div style="font-size:10px;color:#9CA3AF;font-weight:500">Room type</div>
+    <div style="font-size:13px;color:#111827">Any</div>
+  </div>
+  <button class="search-btn"><i class="ti ti-search" style="font-size:14px" aria-hidden="true"></i> Search</button>
+</div>
+
+<div class="section-title">Filter Chips</div>
+<div class="row" style="gap:6px;flex-wrap:wrap">
+  <div class="chip active">All rooms</div>
+  <div class="chip">Verified only</div>
+  <div class="chip">Single room</div>
+  <div class="chip">Flat / 1BHK</div>
+  <div class="chip">With meals</div>
+  <div class="chip">WiFi included</div>
+  <div class="chip">Near campus</div>
+  <div class="chip">Parking</div>
+</div>
+
+<div class="section-title">Badges & Tags</div>
+<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center">
+  <span class="badge badge-purple"><span class="dot"></span>Verified</span>
+  <span class="badge badge-green"><span class="dot"></span>Available</span>
+  <span class="badge badge-amber"><span class="dot"></span>Negotiable</span>
+  <span class="badge badge-red"><span class="dot"></span>Rented</span>
+  <span class="badge badge-gray">New listing</span>
+  <div class="verified"><div class="verified-icon">✓</div>Verified landlord</div>
+  <span class="badge badge-purple" style="background:var(--p500);color:#fff">Best value</span>
+</div>
+
+<div class="section-title">Room Listing Card</div>
+<div class="row" style="gap:12px;flex-wrap:wrap">
+  <div class="card-room">
+    <div class="room-img">
+      <i class="ti ti-building" aria-hidden="true"></i>
+      <div class="room-badge"><span class="badge badge-purple" style="background:var(--p500);color:#fff;font-size:10px">New</span></div>
+    </div>
+    <div class="room-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="room-price">NPR 8,500<span>/mo</span></div>
+        <i class="ti ti-heart" style="font-size:16px;color:#D1D5DB;cursor:pointer" aria-label="Save room"></i>
+      </div>
+      <div style="font-size:13px;font-weight:500;color:#111827;margin-top:4px">1BHK near Civil Mall</div>
+      <div class="room-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>Kathmandu, Bagmati</div>
+      <div class="room-tags">
+        <span class="tag">WiFi</span>
+        <span class="tag">Parking</span>
+        <span class="tag">Furnished</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <div class="verified" style="font-size:10px;padding:1px 6px"><div class="verified-icon" style="width:10px;height:10px;font-size:7px">✓</div>Verified</div>
+        <div style="display:flex;gap:1px;color:var(--warn);font-size:11px">★★★★☆ <span style="color:#9CA3AF;margin-left:2px">4.2</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-room" style="border-color:var(--p300);border-width:1.5px">
+    <div class="room-img" style="background:var(--p200)">
+      <i class="ti ti-home" aria-hidden="true"></i>
+      <div class="room-badge"><span class="badge" style="background:var(--warn);color:#fff;font-size:10px;border-radius:20px;padding:2px 8px">Featured</span></div>
+    </div>
+    <div class="room-body">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div class="room-price" style="color:var(--p500)">NPR 12,000<span>/mo</span></div>
+        <i class="ti ti-heart" style="font-size:16px;color:var(--p400);cursor:pointer" aria-label="Saved room"></i>
+      </div>
+      <div style="font-size:13px;font-weight:500;color:#111827;margin-top:4px">Flat with balcony, Lalitpur</div>
+      <div class="room-loc"><i class="ti ti-map-pin" style="font-size:11px" aria-hidden="true"></i>Patan, Lalitpur</div>
+      <div class="room-tags">
+        <span class="tag">WiFi</span>
+        <span class="tag">AC</span>
+        <span class="tag">Water heater</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <div class="verified" style="font-size:10px;padding:1px 6px"><div class="verified-icon" style="width:10px;height:10px;font-size:7px">✓</div>Verified</div>
+        <div style="display:flex;gap:1px;color:var(--warn);font-size:11px">★★★★★ <span style="color:#9CA3AF;margin-left:2px">5.0</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Form Inputs</div>
+<div class="row" style="gap:12px;flex-wrap:wrap">
+  <div class="input-group">
+    <div class="input-label">Location</div>
+    <div class="input-icon-wrap">
+      <i class="ti ti-map-pin icon" aria-hidden="true"></i>
+      <input class="input-field" type="text" placeholder="Enter area, landmark…" value="Lalitpur">
+    </div>
+    <div class="input-hint">Try: Patan, Civil Mall, Baneshwor</div>
+  </div>
+  <div class="input-group">
+    <div class="input-label">Monthly budget (NPR)</div>
+    <input class="input-field" type="text" placeholder="e.g. 8000" value="">
+    <div class="input-error">Please enter a valid amount</div>
+  </div>
+</div>
+<div class="row" style="gap:12px;flex-wrap:wrap;margin-top:8px">
+  <div class="input-group">
+    <div class="input-label">Room type</div>
+    <select class="select-field">
+      <option>Single room</option>
+      <option>Shared room</option>
+      <option>1BHK flat</option>
+      <option>2BHK flat</option>
+    </select>
+  </div>
+  <div class="input-group" style="justify-content:flex-end;padding-bottom:2px">
+    <div class="input-label" style="margin-bottom:8px">Verified listings only</div>
+    <div class="toggle-wrap" onclick="this.querySelector('.toggle-track').classList.toggle('on')">
+      <div class="toggle-track on"><div class="toggle-thumb"></div></div>
+      <span style="font-size:13px;color:#374151">Show only verified</span>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Avatar & Landlord Profile</div>
+<div class="row" style="gap:8px;align-items:center">
+  <div class="avatar avatar-sm">AR</div>
+  <div class="avatar">BT</div>
+  <div class="avatar avatar-lg" style="background:var(--p200);color:var(--p800)">RN</div>
+  <div style="display:flex;align-items:center;gap:10px;background:var(--n50);border-radius:var(--radius-md);padding:10px 14px;flex:1">
+    <div class="avatar avatar-lg">MK</div>
+    <div style="flex:1">
+      <div style="font-size:14px;font-weight:600;color:#111827">Mohan KC</div>
+      <div class="verified" style="margin-top:3px;font-size:10px;padding:1px 6px;display:inline-flex"><div class="verified-icon" style="width:10px;height:10px;font-size:7px">✓</div>Verified landlord</div>
+      <div style="font-size:11px;color:#9CA3AF;margin-top:3px">Responds in ~1 hour · 4 listings</div>
+    </div>
+    <div style="display:flex;gap:4px">
+      <button class="btn btn-ghost btn-sm">Chat</button>
+      <button class="btn btn-primary btn-sm">Book</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Stat Cards</div>
+<div class="row" style="gap:8px">
+  <div class="stat-card"><div class="stat-label">Listings</div><div class="stat-value">2,4k</div><div class="stat-change">↑ 12% this week</div></div>
+  <div class="stat-card"><div class="stat-label">Verified</div><div class="stat-value">89%</div><div class="stat-change">↑ 3% vs last month</div></div>
+  <div class="stat-card"><div class="stat-label">Avg rent</div><div class="stat-value" style="font-size:17px">NPR 9.2k</div><div class="stat-change" style="color:var(--danger)">↑ 4% vs last month</div></div>
+  <div class="stat-card"><div class="stat-label">Avg response</div><div class="stat-value">1.4h</div><div class="stat-change">↓ faster this week</div></div>
+</div>
+
+<div class="section-title">Rating & Reviews</div>
+<div style="background:var(--n50);border-radius:var(--radius-lg);padding:14px;display:flex;gap:16px;align-items:flex-start">
+  <div style="text-align:center">
+    <div style="font-size:32px;font-weight:700;color:var(--p700)">4.7</div>
+    <div class="stars">★★★★★</div>
+    <div style="font-size:10px;color:#9CA3AF;margin-top:2px">142 reviews</div>
+  </div>
+  <div style="flex:1">
+    <div class="progress-wrap sp"><div class="progress-label"><span>5 ★</span><span>78%</span></div><div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div></div>
+    <div class="progress-wrap sp"><div class="progress-label"><span>4 ★</span><span>14%</span></div><div class="progress-bar"><div class="progress-fill" style="width:14%;background:var(--p300)"></div></div></div>
+    <div class="progress-wrap sp"><div class="progress-label"><span>3 ★</span><span>5%</span></div><div class="progress-bar"><div class="progress-fill" style="width:5%;background:var(--p200)"></div></div></div>
+    <div class="progress-wrap"><div class="progress-label"><span>1–2 ★</span><span>3%</span></div><div class="progress-bar"><div class="progress-fill" style="width:3%;background:#E4E4E7"></div></div></div>
+  </div>
+</div>
+
+<div class="section-title">Toast Notifications</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+  <div class="toast toast-success"><i class="ti ti-check" style="font-size:16px" aria-hidden="true"></i>Room saved to your favorites!</div>
+  <div class="toast toast-info"><i class="ti ti-bell" style="font-size:16px" aria-hidden="true"></i>New room matches your saved search in Lalitpur.</div>
+  <div class="toast toast-warn"><i class="ti ti-alert-triangle" style="font-size:16px" aria-hidden="true"></i>This listing was updated 45 days ago — verify before contacting.</div>
+  <div class="toast toast-error"><i class="ti ti-x" style="font-size:16px" aria-hidden="true"></i>Could not send message. Please try again.</div>
+</div>
+
+<div class="section-title">Modal Dialog</div>
+<div class="modal-bg">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Contact landlord</div>
+      <div class="modal-close">✕</div>
+    </div>
+    <div style="font-size:12px;color:#6B7280;margin-bottom:12px">Send a message to Mohan KC about this listing.</div>
+    <textarea style="width:100%;height:70px;border-radius:var(--radius-md);border:1px solid #D1D5DB;padding:8px;font-size:12px;resize:none;outline:none;font-family:inherit">Hi, I'm interested in your room in Lalitpur. Is it still available?</textarea>
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-ghost btn-sm" style="flex:1;justify-content:center">Cancel</button>
+      <button class="btn btn-primary btn-sm" style="flex:1;justify-content:center">Send message</button>
+    </div>
+  </div>
+</div>
+
+<div class="section-title">Icon Set (Tabler outline)</div>
+<div class="row" style="gap:16px;flex-wrap:wrap;align-items:center">
+  <div style="text-align:center"><i class="ti ti-home" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">home</div></div>
+  <div style="text-align:center"><i class="ti ti-search" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">search</div></div>
+  <div style="text-align:center"><i class="ti ti-map-pin" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">map-pin</div></div>
+  <div style="text-align:center"><i class="ti ti-heart" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">heart</div></div>
+  <div style="text-align:center"><i class="ti ti-star" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">star</div></div>
+  <div style="text-align:center"><i class="ti ti-message" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">message</div></div>
+  <div style="text-align:center"><i class="ti ti-bell" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">bell</div></div>
+  <div style="text-align:center"><i class="ti ti-user" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">user</div></div>
+  <div style="text-align:center"><i class="ti ti-filter" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">filter</div></div>
+  <div style="text-align:center"><i class="ti ti-check" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">check</div></div>
+  <div style="text-align:center"><i class="ti ti-camera" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">camera</div></div>
+  <div style="text-align:center"><i class="ti ti-map" style="font-size:22px;color:var(--p600)" aria-hidden="true"></i><div class="swatch-label" style="margin-top:3px">map</div></div>
+</div>
+
+<div style="background:var(--p50);border-radius:var(--radius-lg);border:1px solid var(--p200);padding:14px;margin-top:20px">
+  <div style="font-size:11px;font-weight:600;color:var(--p700);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">UX Laws applied in this system</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+    <div style="font-size:11px;color:var(--p800)">Hick's Law → 6 default filters max</div>
+    <div style="font-size:11px;color:var(--p800)">Fitts's Law → 44px min tap targets</div>
+    <div style="font-size:11px;color:var(--p800)">Miller's Law → info chunked in cards</div>
+    <div style="font-size:11px;color:var(--p800)">Jakob's Law → familiar search pattern</div>
+    <div style="font-size:11px;color:var(--p800)">Proximity → grouped room details</div>
+    <div style="font-size:11px;color:var(--p800)">Similarity → all chips same pill shape</div>
+    <div style="font-size:11px;color:var(--p800)">Von Restorff → verified badge pops</div>
+    <div style="font-size:11px;color:var(--p800)">Zeigarnik → profile progress bar</div>
+    <div style="font-size:11px;color:var(--p800)">Peak-End → celebratory confirmation</div>
+    <div style="font-size:11px;color:var(--p800)">Doherty → skeleton loaders + &lt;400ms</div>
+    <div style="font-size:11px;color:var(--p800)">Aesthetic effect → clean purple palette</div>
+    <div style="font-size:11px;color:var(--p800)">Serial Position → best rooms at top</div>
+  </div>
+</div>
+
+</div>

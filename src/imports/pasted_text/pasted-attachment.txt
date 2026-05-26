@@ -1,0 +1,616 @@
+PROJECT: RoomRent Nepal — Room Rental Website
+PLATFORM: Desktop website (1440px wide) + Mobile responsive (375px)
+STYLE: Clean, modern, purple-dominant, card-based, minimal borders
+BRAND: RoomRent Nepal | Tagline: "Find your room. Trust the process."
+
+════════════════════════════════════════════════
+DESIGN TOKENS
+════════════════════════════════════════════════
+
+PRIMARY COLORS (Purple scale):
+  Purple 50:  #F5F3FF  ← light backgrounds
+  Purple 100: #EDE9FE  ← hover states
+  Purple 200: #DDD6FE  ← borders
+  Purple 300: #C4B5FD  ← icons, accents
+  Purple 400: #A78BFA  ← muted elements
+  Purple 500: #7C3AED  ← PRIMARY (CTAs, active states)
+  Purple 600: #6D28D9  ← hover on primary
+  Purple 700: #5B21B6  ← text on purple backgrounds
+  Purple 800: #4C1D95  ← headings, nav brand
+  Purple 900: #2E1065  ← dark backgrounds, headers
+
+NEUTRALS:
+  Gray 50:  #FAFAFA  ← page background
+  Gray 100: #F4F4F5  ← surface backgrounds
+  Gray 200: #E4E4E7  ← borders, dividers
+  Gray 500: #6B7280  ← secondary text
+  Gray 700: #374151  ← body text
+  Gray 900: #111827  ← primary text, headings
+
+SEMANTIC:
+  Success: #059669  (green — verified, available)
+  Warning: #D97706  (amber — negotiable, expiring)
+  Danger:  #DC2626  (red — rented, errors, report)
+  Info:    Purple 500
+
+TYPOGRAPHY (Inter or Plus Jakarta Sans):
+  Display:  28px / Weight 700 / Line-height 1.2
+  H1:       20px / Weight 600 / Line-height 1.3
+  H2:       16px / Weight 600 / Line-height 1.4
+  Label:    14px / Weight 500
+  Body:     13px / Weight 400 / Line-height 1.6
+  Caption:  11px / Weight 400
+  Overline: 11px / Weight 600 / Uppercase / Letter-spacing 0.08em
+
+SPACING: 4 / 8 / 12 / 16 / 24 / 32 / 40 / 48 / 64 / 80 / 96px
+BORDER RADIUS: 6px(sm) / 10px(md) / 16px(lg) / 24px(xl) / 9999px(full)
+BORDER: 0.5px solid #E4E4E7 (default) / 1px solid #DDD6FE (emphasis)
+GRID: 12-column / Gutter 24px / Margin 80px (desktop)
+
+════════════════════════════════════════════════
+COMPONENTS (build in a Components page first)
+════════════════════════════════════════════════
+
+NAVBAR:
+  - Logo left: purple dot + "RoomRent Nepal" bold 15px Purple 800
+  - Nav links center: Browse · Map View · Post a Room · How It Works
+  - Right: "Sign In" ghost button + "Register" purple filled button
+  - Height: 64px / White bg / Bottom border 0.5px Gray 200
+  - Sticky on scroll with white bg
+
+SEARCH BAR (hero, pill shape):
+  - Full-width pill with 3 input sections divided by 1px separators
+  - Section 1: Location (map-pin icon + area name)
+  - Section 2: Budget range (NPR slider)
+  - Section 3: Room type (dropdown)
+  - Right: Purple "Search" button with search icon
+  - Border: 1.5px Purple 200 / Radius: 9999px / Height: 60px
+
+ROOM CARD:
+  - Aspect ratio 16:9 image area (top) / Purple 100 placeholder
+  - "New" / "Featured" / "Best Value" badge top-left on image
+  - Heart icon top-right (save to favorites)
+  - Body: Price bold Purple 700 + /mo caption
+  - Room title 13px 500 weight
+  - Location line: map-pin icon + area name Gray 500 11px
+  - Amenity tags: WiFi / Parking / Furnished (Purple 50 bg, Purple 700 text, 4px radius)
+  - Footer: Verified badge left + star rating right
+  - Hover: lift with 1px Purple 200 border accent
+
+VERIFIED BADGE:
+  - Purple circle with white checkmark (12px) + "Verified" text
+  - Purple 50 bg / Purple 200 border / Purple 700 text
+
+FILTER CHIP:
+  - Pill shape / Default: white bg + Gray 200 border
+  - Active: Purple 500 bg + white text
+
+AVATAR:
+  - Circle / Purple 100 bg / Purple 800 initials text
+  - Sizes: 28px / 36px / 48px / 64px
+
+TOAST NOTIFICATION:
+  - Left color bar (3px) + icon + text
+  - Success: Green / Warning: Amber / Error: Red / Info: Purple
+  - Width: 320px / Border-radius: 10px
+
+PROGRESS BAR:
+  - Gray 200 track / Purple 500 fill / 6px height / 3px radius
+
+LANDLORD PROFILE MINI CARD:
+  - Avatar 48px + Name bold + Verified badge
+  - "Responds in ~X hours" caption / Response rate bar
+  - "Chat" ghost btn + "Book Viewing" purple btn
+
+MODAL:
+  - White / Radius 24px / Padding 24px
+  - Overlay: rgba(0,0,0,0.4)
+  - Header: title + close X button
+  - Max-width: 480px
+
+STAT CARD:
+  - Gray 50 bg / 10px radius / Padding 16px
+  - Overline label + large number Purple 700 + change caption
+
+════════════════════════════════════════════════
+PAGE 1 — HOMEPAGE (Landing)
+════════════════════════════════════════════════
+URL: /  |  Connection: links to Browse, Register, How It Works
+
+LAYOUT:
+1. Navbar (sticky)
+2. HERO SECTION (Purple 900 bg → Purple 800 bg, full bleed)
+   - Left side (60%):
+     * Overline: "Nepal's most trusted room platform"
+     * H1 (Display): "Find your perfect room in Kathmandu Valley"
+     * Body: "Verified listings. Real photos. Easy contact. No scams."
+     * Search Bar (white bg, full width, pill shape — see component)
+     * Below search: 3 quick stats inline:
+       "2,400+ listings" · "89% verified" · "NPR 9.2k avg rent"
+   - Right side (40%): Illustration / room collage (3 overlapping room cards)
+3. FILTER CHIPS ROW (just below hero on white bg):
+   All Rooms · Verified Only · Single Room · 1BHK · 2BHK · With Meals · Near Campus
+4. FEATURED LISTINGS SECTION:
+   - Section title "Featured rooms near you" + "View all →" link Purple 500
+   - 4-column card grid (Room Cards)
+5. HOW IT WORKS (3 steps with large numbers):
+   - Purple 100 bg strip / Full width
+   - Step 1: "Search" (filter icon) · Step 2: "Verify" (check icon) · Step 3: "Contact" (message icon)
+   - Connected by dotted line
+6. TRUST SECTION:
+   - 3 columns: "Verified Landlords" + "Real Photos Required" + "In-App Chat"
+   - Each: large Purple icon + title + 2-line description
+7. TESTIMONIALS:
+   - 3 quote cards side by side / Gray 50 bg / Star ratings
+8. CTA BANNER:
+   - Purple 800 bg / "Ready to find your room?" / Two buttons: Browse Rooms + Post a Room
+9. FOOTER:
+   - 4 column: Logo/tagline · Browse · For Landlords · Support
+   - Purple 900 bg / White text / Purple 400 links
+
+UX LAWS: Aesthetic-Usability Effect (clean hero), Serial Position Effect (best rooms first), Hick's Law (only 7 filter chips shown)
+
+════════════════════════════════════════════════
+PAGE 2 — BROWSE / SEARCH RESULTS
+════════════════════════════════════════════════
+URL: /browse  |  Connects FROM: Homepage search · Nav "Browse"
+                 Connects TO: Listing Detail · Map View
+
+LAYOUT:
+1. Navbar
+2. Search bar (condensed, sticky below nav)
+3. FILTER ROW:
+   - Filter chips: room type, verified, price range
+   - "Filters" button opens filter panel (shows active filter count badge)
+   - Right: Sort dropdown (Relevance / Price: Low–High / Newest / Rating)
+   - Result count: "248 rooms found in Lalitpur"
+4. TWO-COLUMN LAYOUT (sidebar 280px + results):
+   LEFT SIDEBAR — Filter Panel:
+     * Price range slider: NPR 0 – 30,000 (dual-handle)
+     * Room type: checkboxes (Single / Shared / 1BHK / 2BHK / Studio)
+     * Amenities: checkboxes (WiFi / Parking / Water Heater / AC / Meals)
+     * Verified only toggle
+     * Gender preference: Any / Male / Female
+     * Distance from: input field (college/workplace)
+     * "Apply filters" purple btn + "Clear all" ghost link
+   RIGHT — RESULTS AREA:
+     * List/Map toggle tabs top right
+     * 3-column card grid (Room Cards with hover state)
+     * Pagination: prev · 1 · 2 · 3 · ... · next
+5. EMPTY STATE (no results):
+   - Purple 100 illustration placeholder
+   - "No rooms match your filters" + suggestions to widen search
+   - "Browse all rooms" purple CTA button
+
+UX LAWS: Hick's Law (progressive filter disclosure), Doherty Threshold (live count updates), Proximity (grouped filters)
+
+════════════════════════════════════════════════
+PAGE 3 — MAP VIEW
+════════════════════════════════════════════════
+URL: /map  |  Connects FROM: Browse · Nav "Map View"
+              Connects TO: Listing Detail
+
+LAYOUT:
+1. Navbar
+2. Full-screen map (Google Maps embed, full width, full height minus nav)
+3. LEFT PANEL (320px, overlaid on map, white bg, slight transparency):
+   - Search within map input at top
+   - Scrollable list of 6 room cards (compact version: no tags, just price + title + distance)
+   - "Load more rooms" link at bottom
+4. MAP MARKERS:
+   - Purple pill markers showing "NPR 8.5k" (price) for each room
+   - Hover marker: expands to mini card popup (photo + price + title + "View" link)
+   - Selected marker: Purple 500 bg, white text
+5. TOP CONTROLS:
+   - "Near me" button (GPS icon) floating top-right of map
+   - "Draw area" button (polygon selection)
+   - Zoom controls
+
+UX LAWS: Postel's Law (flexible location input), Fitts's Law (large map markers)
+
+════════════════════════════════════════════════
+PAGE 4 — LISTING DETAIL
+════════════════════════════════════════════════
+URL: /listing/:id  |  Connects FROM: Browse · Map View · Saved Rooms
+                     Connects TO: Chat · Landlord Profile · Book Viewing
+
+LAYOUT:
+1. Navbar
+2. BREADCRUMB: Home > Browse > Lalitpur > Listing #1042
+3. TWO-COLUMN (60% content, 40% contact sidebar):
+   LEFT COLUMN:
+   * PHOTO GALLERY:
+     - Main large photo (16:9)
+     - 4 thumbnail row below (click to swap main)
+     - "View all 12 photos" purple link
+   * TITLE + KEY INFO:
+     - H1: "Spacious 1BHK flat with balcony near Kupondole"
+     - Price: NPR 12,000/mo bold Purple 700
+     - Location: map-pin + "Kupondole, Lalitpur" (clickable → map)
+     - Badges row: Verified · Available · Negotiable
+   * AMENITIES GRID (3-column icon grid):
+     - WiFi · Parking · Water Heater · Furnished · Balcony · Kitchen
+     - Each: Tabler icon (Purple 600) + label caption
+   * PRICE BREAKDOWN:
+     - Table: Rent NPR 12,000 / Water NPR 200 / Electricity meter / Internet NPR 800
+     - Total row: bold Purple 700
+   * DESCRIPTION:
+     - Body text about the room (3-4 paragraphs)
+     - "Read more" toggle
+   * LOCATION & MAP:
+     - Embedded map (280px tall) with pin
+     - Neighborhood card: distance to bus stop, market, hospital
+   * REVIEWS SECTION:
+     - Rating overview (4.7 stars + bar chart)
+     - 3 review cards (avatar + name + date + star + text)
+     - "View all reviews" link
+   RIGHT SIDEBAR (sticky):
+   * LANDLORD MINI CARD (white card border Purple 200):
+     - Avatar + Name + Verified badge
+     - "Responds in ~1 hour" + Response rate bar
+   * "Send Message" purple filled button (full width) → triggers Chat modal
+   * "Book a Viewing" ghost button (full width) → triggers Calendar modal
+   * "Save to Favorites" icon + text link (heart icon)
+   * "Report this listing" small danger text link
+   * SHARE: WhatsApp + Copy link buttons
+4. SIMILAR ROOMS SECTION:
+   - 4 room cards row below main content
+   - "You might also like" section title
+
+UX LAWS: Miller's Law (info in chunks), Peak-End Rule (satisfying contact confirmation), Proximity (contact buttons next to landlord)
+
+════════════════════════════════════════════════
+PAGE 5 — REGISTER / SIGN UP
+════════════════════════════════════════════════
+URL: /register  |  Connects FROM: Nav "Register" · CTA buttons
+                   Connects TO: Homepage (success) · Verify Email
+
+TWO-COLUMN SPLIT (50/50):
+LEFT — Purple 800 bg:
+  - RoomRent Nepal logo + tagline
+  - 3 trust points with check icons:
+    "Verified listings only"
+    "Safe in-app contact"
+    "Free to search forever"
+  - Decorative: 2 overlapping room cards (floating, subtle)
+RIGHT — White bg:
+  - "Create your account" H1
+  - Tab toggle: "I'm looking for a room" / "I'm a landlord" (changes form)
+  RENTER FORM:
+    Full name · Email · Phone (Nepal +977) · Password · Confirm password
+    Budget preference (NPR range slider — Zeigarnik effect onboarding)
+    Preferred area (autocomplete dropdown)
+    "Create account" purple CTA (full width)
+    "Already have an account? Sign in" link
+    Divider "or" + Google sign-in button
+  LANDLORD FORM:
+    Full name · Email · Phone · Password
+    "I agree to landlord verification terms" checkbox
+    "Create landlord account" CTA
+
+UX LAWS: Zeigarnik Effect (preference fields encourage completion), Aesthetic-Usability Effect (split layout builds trust)
+
+════════════════════════════════════════════════
+PAGE 6 — SIGN IN
+════════════════════════════════════════════════
+URL: /login  |  Connects FROM: Nav "Sign In" · Register page
+               Connects TO: Homepage (logged in) · Forgot Password
+
+CENTER-CARD LAYOUT (480px card, centered, Gray 50 page bg):
+  - Logo + "Welcome back" H1
+  - Email input + Password input (show/hide toggle)
+  - "Forgot password?" link (right-aligned)
+  - "Sign in" purple CTA full width
+  - Divider "or" + Google sign-in
+  - "Don't have an account? Register" link
+  - Below card: "For landlords, sign in here →" small link
+
+════════════════════════════════════════════════
+PAGE 7 — USER DASHBOARD (Renter)
+════════════════════════════════════════════════
+URL: /dashboard  |  Connects FROM: Post-login redirect · Nav avatar
+                   Connects TO: Saved Rooms · Messages · Profile · Browse
+
+LAYOUT:
+1. Navbar (avatar shows initials + dropdown: Profile / Saved / Messages / Sign out)
+2. GREETING HEADER:
+   "Good morning, Priya 👋" H1
+   Sub: "You have 3 new replies from landlords."
+3. QUICK STAT ROW (4 stat cards):
+   Saved Rooms: 12 · Messages: 5 unread · Searches: 3 saved · Views today: 48
+4. MY SAVED ROOMS:
+   - Section title + "View all" link
+   - 3 horizontal listing cards (compact: photo + price + location + "Remove" X + "Message" btn)
+5. RECENT MESSAGES:
+   - 2–3 message preview rows (landlord avatar + name + message snippet + timestamp)
+   - "View all messages" link → Inbox page
+6. SAVED SEARCHES:
+   - Table: search name / filters / last run / results count / "Run again" purple btn
+7. RECOMMENDED FOR YOU:
+   - 3 room cards based on saved searches
+8. LEFT SIDEBAR NAV (collapsible):
+   Home · Saved Rooms · Messages · Saved Searches · Compare Rooms · Settings
+
+UX LAWS: Zeigarnik Effect (unread badge pulls attention), Serial Position Effect (most relevant rooms first)
+
+════════════════════════════════════════════════
+PAGE 8 — SAVED ROOMS / FAVORITES
+════════════════════════════════════════════════
+URL: /saved  |  Connects FROM: Dashboard · Heart icon on cards
+               Connects TO: Listing Detail · Compare · Messages
+
+LAYOUT:
+1. Navbar + breadcrumb
+2. PAGE HEADER: "Your saved rooms (12)" + "Compare selected →" purple button
+3. COMPARISON BAR (appears when 2+ rooms checked):
+   - Fixed bar at top: "Comparing 2 rooms" + "Compare now" button
+4. ROOM GRID (3-column, same Room Cards with):
+   - Checkbox top-left (for compare mode)
+   - "Status" badge: Available / Rented / Price Changed
+   - Price change alert if price changed since saved: "Price changed from NPR 9k → NPR 10.5k"
+   - "Remove from saved" X icon
+5. EMPTY STATE: Purple icon + "No saved rooms yet" + "Browse listings" CTA
+
+UX LAWS: Von Restorff Effect (price change alert stands out), Doherty Threshold (checkbox select instant)
+
+════════════════════════════════════════════════
+PAGE 9 — ROOM COMPARISON PAGE
+════════════════════════════════════════════════
+URL: /compare  |  Connects FROM: Saved Rooms page
+                 Connects TO: Listing Detail · Chat
+
+LAYOUT:
+1. Navbar + breadcrumb
+2. "Comparing 3 rooms" H1 + "Add another room" ghost btn
+3. COMPARISON TABLE:
+   ROW HEADERS (left column):                  | ROOM 1  | ROOM 2  | ROOM 3
+   Photo (100px tall image)
+   Name (link to listing)
+   Price per month
+   Location / Area
+   Room type
+   Size (sq ft if available)
+   WiFi           ✓ / ✗ (colored)
+   Parking        ✓ / ✗
+   Water heater   ✓ / ✗
+   AC             ✓ / ✗
+   Meals included ✓ / ✗
+   Verified       badge / no badge
+   Landlord rating ★ stars
+   Last updated   "X days ago"
+   Availability   badge
+   --- action row ---
+   "Contact landlord" purple btn per column
+   "View full listing" ghost btn per column
+
+   - Differences highlighted: winning value = Purple 50 bg cell
+   - Worst value in row = light Gray 100 bg (subtle only)
+4. REMOVE ROOM: X above each column header
+
+UX LAWS: Miller's Law (chunked into categories), Similarity (consistent row design)
+
+════════════════════════════════════════════════
+PAGE 10 — INBOX / MESSAGES
+════════════════════════════════════════════════
+URL: /messages  |  Connects FROM: Dashboard · Listing Detail contact btn
+                  Connects TO: Listing Detail · Profile
+
+TWO-PANEL CHAT LAYOUT:
+LEFT PANEL (320px) — CONVERSATION LIST:
+  - "Messages" H2 + unread count badge
+  - Search conversations input
+  - Each row: Avatar + Name + Preview text (truncated) + Timestamp + Unread dot
+  - Active conversation: Purple 50 bg highlight
+RIGHT PANEL — CHAT THREAD:
+  - Header: Avatar + Landlord Name + Verified badge + "View listing" link
+  - Response rate banner: "Mohan typically replies in 1 hour"
+  - MESSAGES AREA (scrollable):
+    * Sent (right): Purple 500 bg / White text / rounded bubble
+    * Received (left): Gray 100 bg / Gray 700 text / rounded bubble
+    * Timestamp between message groups
+    * "Read" receipt below last sent message
+  - INPUT AREA (bottom):
+    * Text input + emoji btn + attachment icon + Send button (Purple 500)
+    * Template message chips: "Is this still available?" · "Can I visit tomorrow?"
+  - Listing mini-card pinned top (photo + price + address + "View" link)
+
+UX LAWS: Doherty Threshold (instant message send feedback), Fitts's Law (large send button), Peak-End Rule (smooth send animation)
+
+════════════════════════════════════════════════
+PAGE 11 — POST A ROOM (Landlord)
+════════════════════════════════════════════════
+URL: /post  |  Connects FROM: Nav "Post a Room" · Dashboard
+              Connects TO: Listing Preview · Listing Detail (published)
+
+MULTI-STEP FORM with top progress bar (5 steps):
+  Progress: Step 1 ●——○——○——○——○  "Basic Info"
+
+STEP 1 — Basic Info:
+  - Room title (text input, 60 char limit with counter)
+  - Room type: radio cards (Single / Shared / 1BHK / 2BHK / Studio)
+  - Monthly rent (NPR input with "+" / "−" stepper)
+  - Utilities: checkboxes + individual NPR inputs (Water / Electricity / Internet)
+  - "Rent is negotiable" toggle
+
+STEP 2 — Location:
+  - Address input with autocomplete
+  - Ward number dropdown
+  - Google Maps pin placement (interactive embed)
+  - "Confirm this location on map" required before next step
+
+STEP 3 — Photos:
+  - Drag-and-drop upload zone (Purple dashed border, Purple 50 bg)
+  - "Upload at least 3 photos. Real room photos only."
+  - Thumbnail grid with remove X + reorder drag handles
+  - "Cover photo" label on first image
+
+STEP 4 — Amenities & Rules:
+  - Amenity checkboxes (icon + label grid): WiFi / Parking / AC / Water Heater / Kitchen / Balcony / Meals / Laundry
+  - House rules: Smoking / Pets / Visitors / Gender preference (radio groups)
+  - Available from: date picker
+
+STEP 5 — Preview & Publish:
+  - Full listing preview (same as Listing Detail layout, but with "Edit" buttons on each section)
+  - "Publish listing" purple CTA button (large, full width)
+  - "Save as draft" ghost link
+
+UX LAWS: Zeigarnik Effect (progress bar), Hick's Law (one step at a time), Doherty Threshold (autosave between steps)
+
+════════════════════════════════════════════════
+PAGE 12 — LANDLORD PROFILE PAGE
+════════════════════════════════════════════════
+URL: /landlord/:id  |  Connects FROM: Listing Detail · Messages
+                      Connects TO: Listing Detail · Chat
+
+LAYOUT:
+1. Navbar
+2. PROFILE HEADER CARD (Purple 50 bg):
+   - Large avatar (64px) + Name H1 + Verified badge (if verified)
+   - "Member since" · "X listings" · "Response rate: 92%"
+   - Star rating + total reviews
+   - "Government ID verified" green badge (if verified)
+   - "Message landlord" purple btn + "Report" small danger link
+3. TABS: Active Listings · Reviews · About
+   ACTIVE LISTINGS TAB:
+     - 3-column room card grid (landlord's rooms)
+   REVIEWS TAB:
+     - Rating breakdown bar chart
+     - Review cards: Avatar + name + date + stars + text
+   ABOUT TAB:
+     - Self-introduction text
+     - Languages spoken
+     - Typical response time
+
+UX LAWS: Trust-building (verification displays), Social proof (reviews prominent)
+
+════════════════════════════════════════════════
+PAGE 13 — USER PROFILE & SETTINGS
+════════════════════════════════════════════════
+URL: /profile  |  Connects FROM: Dashboard nav · Avatar dropdown
+
+LEFT SIDEBAR NAV: Profile · Notifications · Saved Searches · Security · Help
+
+PROFILE TAB:
+  - Avatar upload (circle with "Edit" pencil overlay)
+  - Name / Email / Phone / Bio text area
+  - "Preferred area" multi-select chips
+  - Budget preference slider (NPR 0 – 30,000)
+  - "Save changes" purple btn
+
+NOTIFICATIONS TAB:
+  - Toggle rows: New room matches / Price alerts / Landlord replies / Platform news
+  - Notification channel: Email + Browser push (separate toggles per type)
+
+SAVED SEARCHES TAB:
+  - Table: Search name / Filters summary / Frequency / Last run / Edit / Delete
+  - "Create new saved search" + btn (Purple outline)
+
+SECURITY TAB:
+  - Change password form (old + new + confirm)
+  - "Delete account" danger zone section
+
+UX LAWS: Proximity (related settings grouped), Zeigarnik Effect (incomplete profile shows progress bar)
+
+════════════════════════════════════════════════
+PAGE 14 — HOW IT WORKS / ABOUT
+════════════════════════════════════════════════
+URL: /how-it-works  |  Connects FROM: Nav · Footer · Homepage section
+                      Connects TO: Register · Browse
+
+LAYOUT:
+1. Navbar
+2. HERO: "Room hunting made honest" H1 / Purple 800 bg / white text
+3. FOR RENTERS (3-step visual journey):
+   Step 1: Search — filter icon + description
+   Step 2: Verify — checkmark icon + "Only verified listings appear"
+   Step 3: Contact — message icon + "Chat safely, no phone number needed"
+   Each step: large purple circle number + icon + title + 2-line body
+4. FOR LANDLORDS (same 3-step format):
+   Post · Get Verified · Receive Inquiries
+5. TRUST & SAFETY SECTION:
+   - "How we verify landlords" expandable accordion
+   - "How to report a fake listing" accordion
+   - "What 'Verified' means" accordion
+6. FAQ ACCORDION:
+   - 8 common questions with expand/collapse
+7. CTA: "Start your search today" purple banner
+
+UX LAWS: Serial Position Effect (most important info first and last), Aesthetic-Usability Effect (clean editorial layout)
+
+════════════════════════════════════════════════
+PAGE 15 — 404 / ERROR PAGE
+════════════════════════════════════════════════
+URL: /404  |  Connects FROM: Any broken URL
+              Connects TO: Homepage · Browse · Contact Support
+
+CENTER LAYOUT:
+  - Purple 100 background page
+  - Large "404" display text Purple 800 / 96px / 700 weight
+  - "This room has already been rented." (witty headline)
+  - Body: "The page you're looking for doesn't exist, or the link may have expired."
+  - TWO BUTTONS:
+    "Back to homepage" purple filled
+    "Browse available rooms" ghost button
+  - Below: "Was this a broken link? Let us know →" small link
+  - Decorative: Simple purple illustration of an empty room / door
+
+UX LAWS: Peak-End Rule (memorable, friendly error — good last impression), Jakob's Law (familiar 404 pattern)
+
+════════════════════════════════════════════════
+CONNECTIONS / NAVIGATION FLOW
+════════════════════════════════════════════════
+
+Homepage (1) → Browse (2) via search / nav
+Browse (2) → Listing Detail (4) via card click
+Browse (2) ↔ Map View (3) via toggle
+Listing Detail (4) → Messages (10) via "Send Message"
+Listing Detail (4) → Landlord Profile (12) via landlord name
+Listing Detail (4) → Saved Rooms (8) via heart icon
+Register (5) ↔ Sign In (6) via toggle links
+Sign In (6) → Dashboard (7) on success
+Dashboard (7) → Saved Rooms (8) → Compare (9)
+Dashboard (7) → Messages (10)
+Dashboard (7) → Post a Room (11) for landlords
+Dashboard (7) → Profile Settings (13)
+Nav → How It Works (14) always
+Any broken URL → 404 (15) → Homepage
+
+════════════════════════════════════════════════
+FIGMA FILE STRUCTURE
+════════════════════════════════════════════════
+
+Pages in Figma:
+  ⬜ 🎨 Design System (colors, type, components)
+  ⬜ 01 · Homepage
+  ⬜ 02 · Browse / Search Results
+  ⬜ 03 · Map View
+  ⬜ 04 · Listing Detail
+  ⬜ 05 · Register
+  ⬜ 06 · Sign In
+  ⬜ 07 · Dashboard
+  ⬜ 08 · Saved Rooms
+  ⬜ 09 · Compare Rooms
+  ⬜ 10 · Messages / Inbox
+  ⬜ 11 · Post a Room
+  ⬜ 12 · Landlord Profile
+  ⬜ 13 · Profile Settings
+  ⬜ 14 · How It Works
+  ⬜ 15 · 404 Error
+
+Each page: Desktop frame (1440×900) + Mobile frame (375×812) side by side
+
+════════════════════════════════════════════════
+PROTOTYPE CONNECTIONS (Figma Prototype Tab)
+════════════════════════════════════════════════
+- All "Search" buttons → Browse page
+- All room cards click → Listing Detail
+- "Send Message" btn → Messages page (with chat modal overlay)
+- "Save" heart icon → animate heart fill + toast "Saved!"
+- "Register" nav btn → Register page
+- "Sign In" nav btn → Sign In page
+- Filter chips → update results count (Figma variable or overlay)
+- "Post a Room" → Post a Room step 1
+- Step form "Next" → step 2 → 3 → 4 → 5
+- Landlord name link → Landlord Profile page
+- "View Comparison" → Compare Rooms page
+- 404 buttons → Homepage / Browse
